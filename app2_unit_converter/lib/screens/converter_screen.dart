@@ -1,10 +1,112 @@
 import 'package:flutter/material.dart';
+import '../logic/unit_converter.dart';
 
-class ConverterScreen extends StatelessWidget {
+class ConverterScreen extends StatefulWidget {
   const ConverterScreen({super.key});
 
   @override
+  State<ConverterScreen> createState() => _ConverterScreenState();
+}
+
+class _ConverterScreenState extends State<ConverterScreen>
+    with AutomaticKeepAliveClientMixin {
+  String _category = 'Length';
+  String _from = 'Metres';
+  String _to = 'Kilometres';
+  String _input = '';
+
+  // Keeps what you typed when you switch tabs
+  @override
+  bool get wantKeepAlive => true;
+
+  String? get _error {
+    if (_input.isEmpty) return null;
+    final value = double.tryParse(_input);
+    if (value == null || !value.isFinite) return 'Enter a valid number';
+    if (_category == 'Temperature') {
+      if (toCelsius(value, _from) < -273.15) return 'Below absolute zero';
+    } else if (value < 0) {
+      return 'Value cannot be negative';
+    }
+    return null;
+  }
+
+  String get _result {
+    if (_input.isEmpty || _error != null) return '-';
+    final output = convert(_category, double.parse(_input), _from, _to);
+    return '${double.parse(output.toStringAsPrecision(8))} $_to';
+  }
+
+  Widget _dropdown(
+    String label,
+    String value,
+    Iterable<String> items,
+    ValueChanged<String> onChanged,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: InputDecorator(
+        decoration: InputDecoration(
+          labelText: label,
+          border: const OutlineInputBorder(),
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton<String>(
+            value: value,
+            isExpanded: true,
+            isDense: true,
+            items: [
+              for (final item in items)
+                DropdownMenuItem(value: item, child: Text(item)),
+            ],
+            onChanged: (item) => setState(() => onChanged(item!)),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const Center(child: Text('Converter'));
+    super.build(context);
+    final units = unitCategories[_category]!;
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 500),
+          child: Column(
+            children: [
+              _dropdown('Category', _category, unitCategories.keys, (item) {
+                _category = item;
+                _from = unitCategories[item]![0];
+                _to = unitCategories[item]![1];
+              }),
+              _dropdown('From', _from, units, (item) => _from = item),
+              _dropdown('To', _to, units, (item) => _to = item),
+              TextField(
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                  signed: true,
+                ),
+                decoration: InputDecoration(
+                  labelText: 'Value',
+                  border: const OutlineInputBorder(),
+                  errorText: _error,
+                ),
+                onChanged: (text) => setState(() => _input = text.trim()),
+              ),
+              const SizedBox(height: 24),
+              Text(
+                _result,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
