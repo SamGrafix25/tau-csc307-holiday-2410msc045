@@ -1,7 +1,12 @@
 import '../models/course.dart';
 
 const Map<String, int> gradePoints = {
-  'A': 5, 'B': 4, 'C': 3, 'D': 2, 'E': 1, 'F': 0,
+  'A': 5,
+  'B': 4,
+  'C': 3,
+  'D': 2,
+  'E': 1,
+  'F': 0,
 };
 
 double calculateCgpa(List<Course> courses) {
