@@ -12,8 +12,20 @@ class UtilityApp extends StatelessWidget {
     return MaterialApp(
       title: 'Unit & CGPA Calculator',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.teal),
+      theme: _theme(Brightness.light),
+      darkTheme: _theme(Brightness.dark),
       home: const HomeScreen(),
     );
   }
+}
+
+ThemeData _theme(Brightness brightness) {
+  return ThemeData(
+    colorSchemeSeed: Colors.teal,
+    brightness: brightness,
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+    ),
+  );
 }

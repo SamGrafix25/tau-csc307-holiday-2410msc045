@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'converter_screen.dart';
 import 'cgpa_screen.dart';
+import 'converter_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -12,11 +12,12 @@ class HomeScreen extends StatelessWidget {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
+          centerTitle: true,
           title: const Text('Smart Calculator'),
           bottom: const TabBar(
             tabs: [
-              Tab(text: 'Converter'),
-              Tab(text: 'CGPA'),
+              Tab(icon: Icon(Icons.swap_horiz), text: 'Converter'),
+              Tab(icon: Icon(Icons.school), text: 'CGPA'),
             ],
           ),
         ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../logic/unit_converter.dart';
+import '../widgets/result_card.dart';
 
 class ConverterScreen extends StatefulWidget {
   const ConverterScreen({super.key});
@@ -16,7 +17,6 @@ class _ConverterScreenState extends State<ConverterScreen>
   String _to = 'Kilometres';
   String _input = '';
 
-  // Keeps what you typed when you switch tabs
   @override
   bool get wantKeepAlive => true;
 
@@ -47,10 +47,7 @@ class _ConverterScreenState extends State<ConverterScreen>
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: InputDecorator(
-        decoration: InputDecoration(
-          labelText: label,
-          border: const OutlineInputBorder(),
-        ),
+        decoration: InputDecoration(labelText: label),
         child: DropdownButtonHideUnderline(
           child: DropdownButton<String>(
             value: value,
@@ -93,17 +90,12 @@ class _ConverterScreenState extends State<ConverterScreen>
                 ),
                 decoration: InputDecoration(
                   labelText: 'Value',
-                  border: const OutlineInputBorder(),
                   errorText: _error,
                 ),
                 onChanged: (text) => setState(() => _input = text.trim()),
               ),
               const SizedBox(height: 24),
-              Text(
-                _result,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
+              ResultCard(label: 'Result', value: _result),
             ],
           ),
         ),

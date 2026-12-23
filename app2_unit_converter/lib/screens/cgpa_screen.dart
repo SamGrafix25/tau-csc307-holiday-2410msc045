@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../logic/cgpa_calculator.dart';
 import '../models/course.dart';
+import '../widgets/result_card.dart';
 
 class CgpaScreen extends StatefulWidget {
   const CgpaScreen({super.key});
@@ -19,7 +20,6 @@ class _CgpaScreenState extends State<CgpaScreen>
   @override
   bool get wantKeepAlive => true;
 
-  // Any change makes the old result out of date
   void _update(VoidCallback change) {
     setState(() {
       change();
@@ -127,9 +127,9 @@ class _CgpaScreenState extends State<CgpaScreen>
                 ),
                 const SizedBox(height: 24),
                 if (_result != null)
-                  Text(
-                    'CGPA: ${_result!.toStringAsFixed(2)}',
-                    style: Theme.of(context).textTheme.headlineMedium,
+                  ResultCard(
+                    label: 'Your CGPA',
+                    value: _result!.toStringAsFixed(2),
                   ),
               ],
             ),
