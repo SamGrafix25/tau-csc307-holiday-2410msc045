@@ -16,45 +16,91 @@ class NoteTile extends StatelessWidget {
   final ValueChanged<bool> onToggle;
   final VoidCallback onDelete;
 
+  static const _ink = Color(0xFF17161F);
+  static const _papers = [
+    Color(0xFFFFD966),
+    Color(0xFFFFB3C7),
+    Color(0xFFA8E6CF),
+    Color(0xFFB8C9FF),
+    Color(0xFFFFC49B),
+  ];
+
   @override
   Widget build(BuildContext context) {
-    final date = MaterialLocalizations.of(context)
-        .formatMediumDate(note.updatedAt);
-    final colors = Theme.of(context).colorScheme;
-    return Card(
-      elevation: 0,
-      color: note.isTask
-          ? colors.secondaryContainer
-          : colors.surfaceContainerHighest,
-      margin: const EdgeInsets.symmetric(vertical: 6),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      child: ListTile(
-        contentPadding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
-        onTap: onTap,
-        leading: note.isTask
-            ? Checkbox(
-                value: note.isDone,
-                onChanged: (value) => onToggle(value ?? false),
-              )
-            : Icon(Icons.sticky_note_2_outlined, color: colors.primary),
-        title: Text(
-          note.title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontWeight: FontWeight.w600,
-            decoration: note.isDone ? TextDecoration.lineThrough : null,
+    final paper = _papers[(int.parse(note.id) ~/ 1000) % _papers.length];
+    final date =
+        MaterialLocalizations.of(context).formatShortMonthDay(note.updatedAt);
+
+    return Padding(
+      padding: const EdgeInsets.all(6),
+      child: Material(
+        color: note.isDone ? paper.withAlpha(140) : paper,
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(24),
+          topRight: Radius.circular(6),
+          bottomLeft: Radius.circular(24),
+          bottomRight: Radius.circular(24),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 14, 8, 6),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  note.title,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: _ink,
+                    fontSize: 19,
+                    height: 1.2,
+                    fontWeight: FontWeight.w800,
+                    decoration: note.isDone ? TextDecoration.lineThrough : null,
+                  ),
+                ),
+                if (note.body.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    note.body,
+                    maxLines: 6,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: _ink, height: 1.4),
+                  ),
+                ],
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    if (note.isTask)
+                      Checkbox(
+                        value: note.isDone,
+                        activeColor: _ink,
+                        checkColor: paper,
+                        side: const BorderSide(color: _ink, width: 2),
+                        shape: const CircleBorder(),
+                        onChanged: (value) => onToggle(value ?? false),
+                      ),
+                    Expanded(
+                      child: Text(
+                        date,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: _ink, fontSize: 12),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: 'Delete',
+                      color: _ink,
+                      icon: const Icon(Icons.delete_outline, size: 20),
+                      onPressed: onDelete,
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
-        subtitle: Text(
-          note.body.isEmpty ? date : '${note.body}\n$date',
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
-        trailing: IconButton(
-          tooltip: 'Delete',
-          icon: const Icon(Icons.delete_outline),
-          onPressed: onDelete,
         ),
       ),
     );

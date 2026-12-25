@@ -72,80 +72,145 @@ class _HomeScreenState extends State<HomeScreen> {
       );
   }
 
-  Widget _buildList() {
-    if (_loading) return const Center(child: CircularProgressIndicator());
-    if (_failed) {
-      return const Center(child: Text('Could not load your saved entries.'));
-    }
+  Widget _header() {
+    final tasks = _notes.where((n) => n.isTask).toList();
+    final done = tasks.where((n) => n.isDone).length;
+    final left = tasks.length - done;
+    final headline = tasks.isEmpty
+        ? 'What’s on\nyour mind?'
+        : left == 0
+            ? 'All tasks\ndone!'
+            : '$left ${left == 1 ? 'task' : 'tasks'}\nto go';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          headline,
+          style: const TextStyle(
+            fontSize: 44,
+            height: 1.05,
+            fontWeight: FontWeight.w900,
+            letterSpacing: -1.5,
+          ),
+        ),
+        if (tasks.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          LinearProgressIndicator(
+            value: done / tasks.length,
+            minHeight: 10,
+            borderRadius: BorderRadius.circular(10),
+            color: const Color(0xFFFF7A59),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _board() {
     final visible = _notes
         .where((n) =>
             n.matches(_query) &&
             (_filter == 'All' || n.isTask == (_filter == 'Tasks')))
         .toList();
+
     if (visible.isEmpty) {
-      return Center(
-        child: Text(_notes.isEmpty
-            ? 'No entries yet. Tap New entry to add one.'
-            : 'Nothing to show here.'),
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 64),
+        child: Text(
+          _notes.isEmpty
+              ? 'Your board is empty. Tap New entry to pin something.'
+              : 'Nothing to show here.',
+          textAlign: TextAlign.center,
+        ),
       );
     }
-    return ListView.builder(
-      padding: const EdgeInsets.only(bottom: 88),
-      itemCount: visible.length,
-      itemBuilder: (context, i) {
-        final note = visible[i];
-        return NoteTile(
-          key: ValueKey(note.id),
-          note: note,
-          onTap: () => _openEditor(note),
-          onDelete: () => _delete(note),
-          onToggle: (done) => _update(() {
-            _notes[_notes.indexOf(note)] = note.copyWith(isDone: done);
-          }),
+
+    return LayoutBuilder(
+      builder: (context, size) {
+        final count = size.maxWidth >= 700
+            ? 3
+            : size.maxWidth >= 320
+                ? 2
+                : 1;
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (var column = 0; column < count; column++)
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var i = column; i < visible.length; i += count)
+                      _tile(visible[i]),
+                  ],
+                ),
+              ),
+          ],
         );
       },
+    );
+  }
+
+  Widget _tile(Note note) => NoteTile(
+        key: ValueKey(note.id),
+        note: note,
+        onTap: () => _openEditor(note),
+        onDelete: () => _delete(note),
+        onToggle: (done) => _update(() {
+          _notes[_notes.indexOf(note)] = note.copyWith(isDone: done);
+        }),
+      );
+
+  Widget _content() {
+    if (_loading) return const Center(child: CircularProgressIndicator());
+    if (_failed) {
+      return const Center(child: Text('Could not load your saved entries.'));
+    }
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 24, 16, 96),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _header(),
+              const SizedBox(height: 24),
+              TextField(
+                decoration: const InputDecoration(
+                  hintText: 'Search your board',
+                  prefixIcon: Icon(Icons.search),
+                ),
+                onChanged: (value) => setState(() => _query = value),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final name in ['All', 'Notes', 'Tasks'])
+                    ChoiceChip(
+                      label: Text(name),
+                      shape: const StadiumBorder(),
+                      showCheckmark: false,
+                      selected: _filter == name,
+                      onSelected: (_) => setState(() => _filter = name),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              _board(),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Notes and tasks')),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 700),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Column(
-                children: [
-                  TextField(
-                    decoration: const InputDecoration(
-                      hintText: 'Search',
-                      prefixIcon: Icon(Icons.search),
-                    ),
-                    onChanged: (value) => setState(() => _query = value),
-                  ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      for (final name in ['All', 'Notes', 'Tasks'])
-                        ChoiceChip(
-                          label: Text(name),
-                          selected: _filter == name,
-                          onSelected: (_) => setState(() => _filter = name),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Expanded(child: _buildList()),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
+      body: SafeArea(child: _content()),
       floatingActionButton: _loading || _failed
           ? null
           : FloatingActionButton.extended(
