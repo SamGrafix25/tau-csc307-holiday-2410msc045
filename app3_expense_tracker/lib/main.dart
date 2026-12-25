@@ -9,10 +9,16 @@ class ExpenseApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const seed = Color(0xFF0B6E4F);
+
     return MaterialApp(
       title: 'Budget tracker',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0B6E4F)),
+      theme: ThemeData(colorSchemeSeed: seed),
+      darkTheme: ThemeData(
+        colorSchemeSeed: seed,
+        brightness: Brightness.dark,
+      ),
       home: const HomeScreen(),
     );
   }

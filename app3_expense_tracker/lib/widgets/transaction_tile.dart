@@ -29,17 +29,32 @@ class TransactionTile extends StatelessWidget {
         child: Icon(Icons.delete, color: colors.onErrorContainer),
       ),
       child: ListTile(
-        leading: Icon(isIncome ? Icons.south_west : Icons.north_east),
+        leading: CircleAvatar(
+          backgroundColor:
+              isIncome ? colors.primaryContainer : colors.errorContainer,
+          child: Icon(isIncome ? Icons.south_west : Icons.north_east),
+        ),
         title: Text(
           transaction.title,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
         subtitle: Text(
-          '${transaction.category}, ${shortDate(transaction.date)}\n'
-          '${isIncome ? '+' : '-'}${money(transaction.amount)}',
+          '${transaction.category}, ${shortDate(transaction.date)}',
         ),
-        isThreeLine: true,
+        trailing: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 130),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              '${isIncome ? '+' : '-'}${money(transaction.amount)}',
+              style: TextStyle(
+                color: isIncome ? colors.primary : colors.error,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
