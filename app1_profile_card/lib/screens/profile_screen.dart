@@ -8,19 +8,6 @@ class ProfileScreen extends StatelessWidget {
   final bool dark;
   final VoidCallback onToggle;
 
-  static const cards = [
-    InfoCard(title: 'Academic details', items: [
-      (Icons.badge, 'Matric number', Student.matric),
-      (Icons.school, 'Department', Student.department),
-      (Icons.stairs, 'Level', Student.level),
-    ]),
-    InfoCard(title: 'Contacts', items: [
-      (Icons.email, 'Email', Student.email),
-      (Icons.phone, 'Phone', Student.phone),
-      (Icons.code, 'GitHub', Student.github),
-    ]),
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,33 +18,33 @@ class ProfileScreen extends StatelessWidget {
           onPressed: onToggle,
         ),
       ]),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 900),
-          child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              const ProfileHeader(),
-              LayoutBuilder(builder: (context, box) {
-                if (box.maxWidth < 600) {
-                  return const Column(children: cards);
-                }
-                return Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [for (final c in cards) Expanded(child: c)],
-                );
-              }),
-              const SizedBox(height: 8),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final s in Student.skills) Chip(label: Text(s)),
-                ],
-              ),
-            ],
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 440),
+            child: Card(
+              clipBehavior: Clip.antiAlias,
+              elevation: 6,
+              child: Column(children: [
+                const ProfileHeader(),
+                const InfoCard(title: 'Academic details', items: [
+                  (Icons.school, 'Department', Student.department),
+                  (Icons.stairs, 'Level', Student.level),
+                ]),
+                const InfoCard(title: 'Contacts', items: [
+                  (Icons.email, 'Email', Student.email),
+                  (Icons.phone, 'Phone', Student.phone),
+                  (Icons.code, 'GitHub', Student.github),
+                ]),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Wrap(spacing: 8, runSpacing: 8, children: [
+                    for (final s in Student.skills) Chip(label: Text(s)),
+                  ]),
+                ),
+              ]),
+            ),
           ),
         ),
       ),

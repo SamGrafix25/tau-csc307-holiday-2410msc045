@@ -6,30 +6,34 @@ class InfoCard extends StatelessWidget {
   final String title;
   final List<(IconData, String, String)> items;
 
-  Future<void> copy(BuildContext context, String label, String value) async {
-    await Clipboard.setData(ClipboardData(text: value));
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('$label copied')));
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Column(children: [
-          Text(title, style: Theme.of(context).textTheme.titleMedium),
-          for (final (icon, label, value) in items)
-            ListTile(
-              leading: Icon(icon),
-              title: Text(value),
-              subtitle: Text(label),
-              trailing: const Icon(Icons.copy, size: 18),
-              onTap: () => copy(context, label, value),
-            ),
-        ]),
-      ),
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Text(title,
+              style: theme.textTheme.titleMedium?.copyWith(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.bold)),
+        ),
+        for (final (icon, label, value) in items)
+          ListTile(
+            dense: true,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+            leading: Icon(icon, color: theme.colorScheme.primary),
+            title: Text(value, style: theme.textTheme.bodyLarge),
+            subtitle: Text(label),
+            onTap: () async {
+              await Clipboard.setData(ClipboardData(text: value));
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text('$label copied')));
+            },
+          ),
+      ]),
     );
   }
 }
