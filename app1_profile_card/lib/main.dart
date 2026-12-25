@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'screens/profile_screen.dart';
 
 void main() => runApp(const MyApp());
 
@@ -10,10 +11,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.indigo),
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Student ID')),
-        body: const Center(child: Text('Profile coming soon')),
-      ),
+      home: const ProfileScreen(),
     );
   }
-}  
+}
