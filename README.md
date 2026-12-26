@@ -25,7 +25,7 @@ A tracker for recording income and expenses in naira.
 
 **Add transaction**
 
-[Add income](app3_expense_tracker/screenshots/addincome.png)
+![Add income](app3_expense_tracker/screenshots/addincome.png)
 ![Add expense](app3_expense_tracker/screenshots/addexpense.png)
 
 **Swipe to delete**
