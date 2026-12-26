@@ -32,7 +32,7 @@ class ExpenseApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ValueListenableBuilder(
       valueListenable: themeMode,
-      builder: (_, mode, __) => MaterialApp(
+      builder: (_, mode, _) => MaterialApp(
         title: 'Budget tracker',
         debugShowCheckedModeBanner: false,
         theme: _theme(Brightness.light),
