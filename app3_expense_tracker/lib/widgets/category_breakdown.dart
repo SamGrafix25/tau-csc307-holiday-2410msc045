@@ -24,6 +24,9 @@ class CategoryBreakdown extends StatelessWidget {
       child: ExpansionTile(
         title: const Text('Where your money went'),
         childrenPadding: const EdgeInsets.all(16),
+        initiallyExpanded: true,
+        shape: const Border(),
+        collapsedShape: const Border(),
         children: [
           for (final e in sorted) ...[
             Row(

@@ -29,7 +29,13 @@ class SummaryCard extends StatelessWidget {
             LinearProgressIndicator(
               value: used.clamp(0.0, 1.0),
               minHeight: 8,
-              color: used > 1 ? colors.error : colors.primary,
+                            color: used > 1 ? colors.error : colors.primary,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              income > 0
+                  ? '${(used * 100).toStringAsFixed(1)}% of income spent'
+                  : 'No income added yet',
             ),
             const SizedBox(height: 12),
             Wrap(
