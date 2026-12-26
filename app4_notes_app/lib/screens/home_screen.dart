@@ -85,6 +85,15 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        const Text(
+          'Notes & Tasks 📌',
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+            color: Color(0xFFFF7A59),
+          ),
+        ),
+        const SizedBox(height: 12),
         Text(
           headline,
           style: const TextStyle(

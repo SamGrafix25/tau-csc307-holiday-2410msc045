@@ -28,8 +28,12 @@ class NoteTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final paper = _papers[(int.parse(note.id) ~/ 1000) % _papers.length];
-    final date =
-        MaterialLocalizations.of(context).formatShortMonthDay(note.updatedAt);
+    final localizations = MaterialLocalizations.of(context);
+    final date = localizations.formatShortMonthDay(note.updatedAt);
+    final due = note.dueDate;
+    final overdue = due != null &&
+        !note.isDone &&
+        due.isBefore(DateUtils.dateOnly(DateTime.now()));
 
     return Padding(
       padding: const EdgeInsets.all(6),
@@ -68,6 +72,17 @@ class NoteTile extends StatelessWidget {
                     maxLines: 6,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(color: _ink, height: 1.4),
+                  ),
+                ],
+                if (due != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    '${overdue ? 'Overdue' : 'Due'} '
+                    '${localizations.formatShortMonthDay(due)}',
+                    style: TextStyle(
+                      color: overdue ? const Color(0xFF9B0000) : _ink,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ],
                 const SizedBox(height: 10),

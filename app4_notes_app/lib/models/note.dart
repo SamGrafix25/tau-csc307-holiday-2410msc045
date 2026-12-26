@@ -6,6 +6,7 @@ class Note {
     required this.updatedAt,
     this.isTask = false,
     this.isDone = false,
+    this.dueDate,
   });
 
   final String id;
@@ -14,6 +15,7 @@ class Note {
   final DateTime updatedAt;
   final bool isTask;
   final bool isDone;
+  final DateTime? dueDate;
 
   bool matches(String query) {
     final q = query.trim().toLowerCase();
@@ -27,6 +29,7 @@ class Note {
         updatedAt: updatedAt,
         isTask: isTask,
         isDone: isDone ?? this.isDone,
+        dueDate: dueDate,
       );
 
   Map<String, dynamic> toJson() => {
@@ -36,6 +39,7 @@ class Note {
         'updatedAt': updatedAt.toIso8601String(),
         'isTask': isTask,
         'isDone': isDone,
+        'dueDate': dueDate?.toIso8601String(),
       };
 
   factory Note.fromJson(Map<String, dynamic> json) => Note(
@@ -45,5 +49,6 @@ class Note {
         updatedAt: DateTime.parse(json['updatedAt'] as String),
         isTask: json['isTask'] as bool,
         isDone: json['isDone'] as bool,
+        dueDate: DateTime.tryParse(json['dueDate'] as String? ?? ''),
       );
 }
