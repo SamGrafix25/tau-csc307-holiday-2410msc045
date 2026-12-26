@@ -99,3 +99,114 @@ class _HomeScreenState extends State<HomeScreen> {
               _categoryFilter = null;
             }),
           ),
+        DropdownButton<String?>(
+          value: _categoryFilter,
+          items: [
+            const DropdownMenuItem(value: null, child: Text('All categories')),
+            for (final c in options) DropdownMenuItem(value: c, child: Text(c)),
+          ],
+          onChanged: (v) => setState(() => _categoryFilter = v),
+        ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final visible = _visible;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    final overview = SliverPadding(
+      padding: const EdgeInsets.all(16),
+      sliver: SliverList.list(
+        children: [
+          SummaryCard(
+            income: _total(TxType.income),
+            expense: _total(TxType.expense),
+          ),
+          const SizedBox(height: 8),
+          CategoryBreakdown(items: _items),
+        ],
+      ),
+    );
+
+    final history = [
+      SliverPadding(
+        padding: const EdgeInsets.all(16),
+        sliver: SliverToBoxAdapter(child: _filters()),
+      ),
+      if (visible.isEmpty)
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(
+              _items.isEmpty
+                  ? 'No transactions yet. Tap Add to record one.'
+                  : 'Nothing matches these filters.',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        )
+      else
+        SliverList.builder(
+          itemCount: visible.length,
+          itemBuilder: (_, i) => TransactionTile(
+            key: ValueKey(visible[i].id),
+            transaction: visible[i],
+            onDelete: () => _delete(visible[i]),
+          ),
+        ),
+      const SliverToBoxAdapter(child: SizedBox(height: 88)),
+    ];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Budget tracker'),
+        actions: [
+          IconButton(
+            tooltip: 'Switch light or dark mode',
+            icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
+            onPressed: () =>
+                themeMode.value = isDark ? ThemeMode.light : ThemeMode.dark,
+          ),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: _loading ? null : _add,
+        icon: const Icon(Icons.add),
+        label: const Text('Add'),
+      ),
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (_, box) {
+            final wide = box.maxWidth >= 900;
+
+            return Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: wide ? 1200 : 600),
+                child: wide
+                    ? Row(
+                        children: [
+                          Expanded(
+                            child: CustomScrollView(
+                              primary: false,
+                              slivers: [overview],
+                            ),
+                          ),
+                          Expanded(
+                            child: CustomScrollView(
+                              primary: false,
+                              slivers: history,
+                            ),
+                          ),
+                        ],
+                      )
+                    : CustomScrollView(slivers: [overview, ...history]),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
