@@ -4,6 +4,40 @@
 **Matric no.:** 24/10MSC045
 **Flutter version:** YOUR VERSION
 
+## App 3: Expense and Budget Tracker
+
+A tracker for recording income and expenses in naira.
+
+### Features
+- Summary of balance, income and expenses
+- Percentage of income spent
+- Spending breakdown by category
+- Add transactions with a category and date
+- Filter by income, expense or category
+- Swipe to delete, with Undo
+- Light and dark mode
+
+### Screenshots
+
+**Home**
+
+![Home](app3_expense_tracker/screenshots/home.png)
+
+**Add transaction**
+
+[Add income](app3_expense_tracker/screenshots/addincome.png)
+![Add expense](app3_expense_tracker/screenshots/addexpense.png)
+
+**Swipe to delete**
+
+![Swipe to delete](app3_expense_tracker/screenshots/swipe_delete.png)
+
+### How to run
+
+    cd app3_expense_tracker
+    flutter pub get
+    flutter run
+
 ## App 4: Notes & Tasks
 
 A sticky-note board for managing notes and tasks.
