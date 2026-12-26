@@ -47,9 +47,10 @@ class TransactionTile extends StatelessWidget {
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
-              '${isIncome ? '+' : '-'}${money(transaction.amount)}',
+              '${isIncome ? '+' : '-'} ${money(transaction.amount)}',
               style: TextStyle(
                 color: isIncome ? colors.primary : colors.error,
+                fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),
             ),
