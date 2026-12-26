@@ -2,7 +2,7 @@
 
 **Name:** OSHUNLEYE SAMUEL OGHENEYOMA
 **Matric no.:** 24/10MSC045
-**Flutter version:** YOUR VERSION
+**Flutter version:** 3.47.9
 
 ## App 3: Expense and Budget Tracker
 
