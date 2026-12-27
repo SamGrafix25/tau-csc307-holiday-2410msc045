@@ -17,36 +17,50 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final details = Card(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('About me', style: text.titleLarge),
+          const SizedBox(height: 8),
+          const Text(Student.bio),
+          const Divider(height: 32),
+          Text('Contacts', style: text.titleLarge),
+          contact(Icons.email, 'Email', Student.email),
+          contact(Icons.phone, 'Phone', Student.phone),
+          contact(Icons.code, 'GitHub', Student.github),
+        ]),
+      ),
+    );
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Stack(children: [
           SizedBox(
             width: double.infinity,
-            child: Column(children: [
-              const IdCard(),
-              Container(
-                constraints: const BoxConstraints(maxWidth: 480),
-                padding: const EdgeInsets.all(16),
-                child: Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('About me', style: text.titleLarge),
-                        const SizedBox(height: 8),
-                        const Text(Student.bio),
-                        const Divider(height: 32),
-                        Text('Contacts', style: text.titleLarge),
-                        contact(Icons.email, 'Email', Student.email),
-                        contact(Icons.phone, 'Phone', Student.phone),
-                        contact(Icons.code, 'GitHub', Student.github),
-                      ],
+            child: LayoutBuilder(builder: (context, box) {
+              if (box.maxWidth < 900) {
+                return Column(children: [
+                  const IdCard(),
+                  Padding(padding: const EdgeInsets.all(16), child: details),
+                ]);
+              }
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(width: 340, child: IdCard()),
+                  const SizedBox(width: 48),
+                  SizedBox(
+                    width: 420,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 220),
+                      child: details,
                     ),
                   ),
-                ),
-              ),
-            ]),
+                ],
+              );
+            }),
           ),
           Positioned(
             top: 16,
