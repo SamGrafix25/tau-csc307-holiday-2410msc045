@@ -4,6 +4,27 @@
 **Matric no.:** 24/10MSC045
 **Flutter version:** 3.47.9
 
+## App 1: Student Digital ID and Profile Card
+
+A profile screen styled as a student ID card on a lanyard.
+
+Features
+- Tap the card to flip it
+- Bio, skills and contact list (tap to copy)
+- Light and dark mode
+
+Screenshots
+![Front](app1_profile_card/screenshots/home.png)
+![Back](app1_profile_card/screenshots/flippedhome.png)
+![Light mode](app1_profile_card/screenshots/lightmode.png)
+![Phone view](app1_profile_card/screenshots/mobile.png)
+
+### How to run
+
+    cd app3_expense_tracker
+    flutter pub get
+    flutter run
+
 ## App 3: Expense and Budget Tracker
 
 A tracker for recording income and expenses in naira.
