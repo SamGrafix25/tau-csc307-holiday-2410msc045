@@ -1,52 +1,68 @@
 import 'package:flutter/material.dart';
 import '../data/student.dart';
-import '../widgets/info_card.dart';
-import '../widgets/profile_header.dart';
+import '../widgets/id_card.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key, required this.dark, required this.onToggle});
   final bool dark;
   final VoidCallback onToggle;
 
+  Widget contact(IconData icon, String label, String value) => ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: CircleAvatar(child: Icon(icon, size: 20)),
+        title: SelectableText(value),
+        subtitle: Text(label),
+      );
+
   @override
   Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Student ID'), actions: [
-        IconButton(
-          tooltip: dark ? 'Use light mode' : 'Use dark mode',
-          icon: Icon(dark ? Icons.light_mode : Icons.dark_mode),
-          onPressed: onToggle,
-        ),
-      ]),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 440),
-            child: Card(
-              clipBehavior: Clip.antiAlias,
-              elevation: 6,
-              child: Column(children: [
-                const ProfileHeader(),
-                const InfoCard(title: 'Academic details', items: [
-                  (Icons.school, 'Department', Student.department),
-                  (Icons.stairs, 'Level', Student.level),
-                ]),
-                const InfoCard(title: 'Contacts', items: [
-                  (Icons.email, 'Email', Student.email),
-                  (Icons.phone, 'Phone', Student.phone),
-                  (Icons.code, 'GitHub', Student.github),
-                ]),
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Wrap(spacing: 8, runSpacing: 8, children: [
-                    for (final s in Student.skills) Chip(label: Text(s)),
-                  ]),
+      body: SingleChildScrollView(
+        child: Stack(children: [
+          SizedBox(
+            width: double.infinity,
+            child: Column(children: [
+              const IdCard(),
+              Container(
+                constraints: const BoxConstraints(maxWidth: 480),
+                padding: const EdgeInsets.all(16),
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('About me', style: text.titleLarge),
+                        const SizedBox(height: 8),
+                        const Text(Student.bio),
+                        const Divider(height: 32),
+                        Text('Contacts', style: text.titleLarge),
+                        contact(Icons.email, 'Email', Student.email),
+                        contact(Icons.phone, 'Phone', Student.phone),
+                        contact(Icons.code, 'GitHub', Student.github),
+                      ],
+                    ),
+                  ),
                 ),
-              ]),
+              ),
+            ]),
+          ),
+          Positioned(
+            top: 16,
+            left: 16,
+            child: Text('Student ID', style: text.titleLarge),
+          ),
+          Positioned(
+            top: 8,
+            right: 8,
+            child: IconButton(
+              tooltip: dark ? 'Use light mode' : 'Use dark mode',
+              icon: Icon(dark ? Icons.light_mode : Icons.dark_mode),
+              onPressed: onToggle,
             ),
           ),
-        ),
+        ]),
       ),
     );
   }
