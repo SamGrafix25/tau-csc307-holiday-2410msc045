@@ -51,10 +51,11 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   const SizedBox(width: 340, child: IdCard()),
                   const SizedBox(width: 48),
-                  SizedBox(
+                                    Container(
                     width: 420,
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 220),
+                    padding: const EdgeInsets.only(top: 130),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 428),
                       child: details,
                     ),
                   ),
