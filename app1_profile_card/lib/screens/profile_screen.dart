@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../data/student.dart';
 import '../widgets/id_card.dart';
 
@@ -7,11 +8,20 @@ class ProfileScreen extends StatelessWidget {
   final bool dark;
   final VoidCallback onToggle;
 
-  Widget contact(IconData icon, String label, String value) => ListTile(
+  Widget contact(
+          BuildContext context, IconData icon, String label, String value) =>
+      ListTile(
+        dense: true,
         contentPadding: EdgeInsets.zero,
         leading: CircleAvatar(child: Icon(icon, size: 20)),
-        title: SelectableText(value),
-        subtitle: Text(label),
+        title: Text(value),
+        subtitle: Text(label) ,
+        onTap: () async {
+          await Clipboard.setData(ClipboardData(text: value));
+          if (!context.mounted) return;
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text('$label copied')));
+        },
       );
 
   @override
@@ -19,16 +29,21 @@ class ProfileScreen extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final details = Card(
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('About me', style: text.titleLarge),
           const SizedBox(height: 8),
           const Text(Student.bio),
-          const Divider(height: 32),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final s in Student.skills)
+              Chip(label: Text(s), visualDensity: VisualDensity.compact),
+          ]),
+          const Divider(height: 24),
           Text('Contacts', style: text.titleLarge),
-          contact(Icons.email, 'Email', Student.email),
-          contact(Icons.phone, 'Phone', Student.phone),
-          contact(Icons.code, 'GitHub', Student.github),
+          contact(context, Icons.email, 'Email', Student.email),
+          contact(context, Icons.phone, 'Phone', Student.phone),
+          contact(context, Icons.code, 'GitHub', Student.github),
         ]),
       ),
     );
@@ -51,7 +66,7 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   const SizedBox(width: 340, child: IdCard()),
                   const SizedBox(width: 48),
-                                    Container(
+                  Container(
                     width: 420,
                     padding: const EdgeInsets.only(top: 130),
                     child: ConstrainedBox(
