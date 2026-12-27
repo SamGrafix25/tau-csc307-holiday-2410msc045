@@ -45,6 +45,13 @@ class IdCard extends StatelessWidget {
                   ),
                   child: const FlipFace(),
                 ),
+                const SizedBox(height: 10),
+                Text(
+                  'Tap the card to flip it',
+                  style: TextStyle(
+                      fontSize: 12,
+                      color: Theme.of(context).colorScheme.onSurface),
+                ),
               ]),
             ),
           ),
