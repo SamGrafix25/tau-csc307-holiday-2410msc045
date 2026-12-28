@@ -25,6 +25,27 @@ Screenshots
     flutter pub get
     flutter run
 
+## App 2: Smart Unit and CGPA Calculator
+
+Converts units and calculates CGPA.
+
+- Length, weight and temperature conversion
+- Swap units and copy results
+- Add and remove courses, with input validation
+- CGPA, class of degree, total units and grade points
+- Unit tests for the calculations
+
+![Converter](app2_unit_converter/screenshots/converter_mobile.png)
+![CGPA](app2_unit_converter/screenshots/cgpa.png)
+![Validation](app2_unit_converter/screenshots/validation.png)
+![Categories](app2_unit_converter/screenshots/categories.png)
+
+### How to run
+
+    cd app3_expense_tracker
+    flutter pub get
+    flutter run
+    
 ## App 3: Expense and Budget Tracker
 
 A tracker for recording income and expenses in naira.
