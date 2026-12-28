@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../logic/cgpa_calculator.dart';
 import '../models/course.dart';
 import '../widgets/result_card.dart';
@@ -31,6 +30,14 @@ class _CgpaScreenState extends State<CgpaScreen>
     if (_formKey.currentState!.validate()) {
       setState(() => _result = calculateCgpa(_courses));
     }
+  }
+
+  void _clearAll() {
+    _update(() {
+      _courses
+        ..clear()
+        ..add(Course());
+    });
   }
 
   Widget _courseCard(Course course) {
@@ -115,10 +122,21 @@ class _CgpaScreenState extends State<CgpaScreen>
             child: Column(
               children: [
                 for (final course in _courses) _courseCard(course),
-                OutlinedButton.icon(
-                  onPressed: () => _update(() => _courses.add(Course())),
-                  icon: const Icon(Icons.add),
-                  label: const Text('Add course'),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 8,
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed: () => _update(() => _courses.add(Course())),
+                      icon: const Icon(Icons.add),
+                      label: const Text('Add course'),
+                    ),
+                    TextButton.icon(
+                      onPressed: _clearAll,
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('Clear all'),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 FilledButton(
@@ -129,7 +147,10 @@ class _CgpaScreenState extends State<CgpaScreen>
                 if (_result != null)
                   ResultCard(
                     label: 'Your CGPA',
-                    value: _result!.toStringAsFixed(2),
+                    value: '${_result!.toStringAsFixed(2)}, '
+                        '${classOfDegree(_result!)}',
+                    details: 'Total units: ${totalUnits(_courses)}\n'
+                        'Total grade points: ${totalPoints(_courses)}',
                   ),
               ],
             ),

@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 
 class ResultCard extends StatelessWidget {
-  const ResultCard({super.key, required this.label, required this.value});
+  const ResultCard({
+    super.key,
+    required this.label,
+    required this.value,
+    this.details,
+  });
 
   final String label;
   final String value;
+  final String? details;
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +32,14 @@ class ResultCard extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: theme.textTheme.headlineMedium?.copyWith(color: color),
               ),
+              if (details != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  details!,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: color),
+                ),
+              ],
             ],
           ),
         ),

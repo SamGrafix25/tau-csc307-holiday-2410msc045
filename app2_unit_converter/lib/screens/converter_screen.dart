@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../logic/unit_converter.dart';
 import '../widgets/result_card.dart';
 
@@ -36,6 +35,14 @@ class _ConverterScreenState extends State<ConverterScreen>
     if (_input.isEmpty || _error != null) return '-';
     final output = convert(_category, double.parse(_input), _from, _to);
     return '${double.parse(output.toStringAsPrecision(8))} $_to';
+  }
+
+  void _swapUnits() {
+    setState(() {
+      final oldFrom = _from;
+      _from = _to;
+      _to = oldFrom;
+    });
   }
 
   Widget _dropdown(
@@ -82,6 +89,12 @@ class _ConverterScreenState extends State<ConverterScreen>
                 _to = unitCategories[item]![1];
               }),
               _dropdown('From', _from, units, (item) => _from = item),
+              IconButton.filledTonal(
+                tooltip: 'Swap units',
+                icon: const Icon(Icons.swap_vert),
+                onPressed: _swapUnits,
+              ),
+              const SizedBox(height: 16),
               _dropdown('To', _to, units, (item) => _to = item),
               TextField(
                 keyboardType: const TextInputType.numberWithOptions(
