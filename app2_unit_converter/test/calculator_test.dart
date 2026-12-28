@@ -4,6 +4,11 @@ import 'package:app2_unit_converter/models/course.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  final courses = [
+    Course()..units = 3..grade = 'A',
+    Course()..units = 2..grade = 'C',
+  ];
+
   test('converts metres to kilometres', () {
     expect(convert('Length', 1000, 'Metres', 'Kilometres'), 1);
   });
@@ -17,18 +22,21 @@ void main() {
   });
 
   test('calculates a weighted CGPA', () {
-    final courses = [
-      Course()
-        ..units = 3
-        ..grade = 'A',
-      Course()
-        ..units = 2
-        ..grade = 'C',
-    ];
     expect(calculateCgpa(courses), closeTo(4.2, 0.001));
   });
 
   test('returns zero when there are no courses', () {
     expect(calculateCgpa([]), 0);
+  });
+
+  test('adds up total units and grade points', () {
+    expect(totalUnits(courses), 5);
+    expect(totalPoints(courses), 21);
+  });
+
+  test('gives the correct class of degree', () {
+    expect(classOfDegree(4.5), 'First Class');
+    expect(classOfDegree(4.2), 'Second Class Upper');
+    expect(classOfDegree(0.5), 'Fail');
   });
 }
