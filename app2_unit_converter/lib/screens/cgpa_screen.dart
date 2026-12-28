@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../logic/cgpa_calculator.dart';
 import '../models/course.dart';
 import '../widgets/result_card.dart';
@@ -48,6 +49,14 @@ class _CgpaScreenState extends State<CgpaScreen>
         padding: const EdgeInsets.all(12),
         child: Column(
           children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Course ${_courses.indexOf(course) + 1}',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            const SizedBox(height: 8),
             TextFormField(
               decoration: const InputDecoration(labelText: 'Course code'),
               onChanged: (text) => _update(() => course.code = text),
@@ -147,9 +156,11 @@ class _CgpaScreenState extends State<CgpaScreen>
                 if (_result != null)
                   ResultCard(
                     label: 'Your CGPA',
-                    value: '${_result!.toStringAsFixed(2)}, '
+                    value:
+                        '${_result!.toStringAsFixed(2)}, '
                         '${classOfDegree(_result!)}',
-                    details: 'Total units: ${totalUnits(_courses)}\n'
+                    details:
+                        'Total units: ${totalUnits(_courses)}\n'
                         'Total grade points: ${totalPoints(_courses)}',
                   ),
               ],

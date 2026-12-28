@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
 import '../logic/unit_converter.dart';
 import '../widgets/result_card.dart';
 
@@ -43,6 +45,12 @@ class _ConverterScreenState extends State<ConverterScreen>
       _from = _to;
       _to = oldFrom;
     });
+  }
+
+  Future<void> _copyResult() async {
+    final messenger = ScaffoldMessenger.of(context);
+    await Clipboard.setData(ClipboardData(text: _result));
+    messenger.showSnackBar(const SnackBar(content: Text('Result copied')));
   }
 
   Widget _dropdown(
@@ -109,6 +117,12 @@ class _ConverterScreenState extends State<ConverterScreen>
               ),
               const SizedBox(height: 24),
               ResultCard(label: 'Result', value: _result),
+              const SizedBox(height: 8),
+              TextButton.icon(
+                onPressed: _result == '-' ? null : _copyResult,
+                icon: const Icon(Icons.copy),
+                label: const Text('Copy result'),
+              ),
             ],
           ),
         ),

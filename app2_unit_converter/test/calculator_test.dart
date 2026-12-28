@@ -5,8 +5,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   final courses = [
-    Course()..units = 3..grade = 'A',
-    Course()..units = 2..grade = 'C',
+    Course()
+      ..units = 3
+      ..grade = 'A',
+    Course()
+      ..units = 2
+      ..grade = 'C',
   ];
 
   test('converts metres to kilometres', () {

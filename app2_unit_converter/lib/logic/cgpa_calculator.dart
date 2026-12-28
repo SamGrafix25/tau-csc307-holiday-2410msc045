@@ -1,16 +1,21 @@
 import '../models/course.dart';
 
 const Map<String, int> gradePoints = {
-  'A': 5, 'B': 4, 'C': 3, 'D': 2, 'E': 1, 'F': 0,
+  'A': 5,
+  'B': 4,
+  'C': 3,
+  'D': 2,
+  'E': 1,
+  'F': 0,
 };
 
 int totalUnits(List<Course> courses) =>
     courses.fold(0, (sum, course) => sum + course.units);
 
 int totalPoints(List<Course> courses) => courses.fold(
-      0,
-      (sum, course) => sum + course.units * gradePoints[course.grade]!,
-    );
+  0,
+  (sum, course) => sum + course.units * gradePoints[course.grade]!,
+);
 
 double calculateCgpa(List<Course> courses) {
   final units = totalUnits(courses);
