@@ -85,9 +85,8 @@ class _EditorScreenState extends State<EditorScreen> {
                           ? 'What needs doing?'
                           : 'Give your note a title',
                     ),
-                    validator: (value) => (value ?? '').trim().isEmpty
-                        ? 'Enter a title'
-                        : null,
+                    validator: (value) =>
+                        (value ?? '').trim().isEmpty ? 'Enter a title' : null,
                   ),
                   const SizedBox(height: 8),
                   Wrap(
@@ -112,9 +111,11 @@ class _EditorScreenState extends State<EditorScreen> {
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.event),
-                      title: Text(_due == null
-                          ? 'Add a deadline'
-                          : 'Due ${MaterialLocalizations.of(context).formatMediumDate(_due!)}'),
+                      title: Text(
+                        _due == null
+                            ? 'Add a deadline'
+                            : 'Due ${MaterialLocalizations.of(context).formatMediumDate(_due!)}',
+                      ),
                       onTap: _pickDate,
                       trailing: _due == null
                           ? null

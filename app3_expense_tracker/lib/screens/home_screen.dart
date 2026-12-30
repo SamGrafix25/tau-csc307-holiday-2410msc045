@@ -38,15 +38,17 @@ class _HomeScreenState extends State<HomeScreen> {
     saveTransactions(_items);
   }
 
-  double _total(TxType type) => _items
-      .where((t) => t.type == type)
-      .fold(0, (sum, t) => sum + t.amount);
+  double _total(TxType type) =>
+      _items.where((t) => t.type == type).fold(0, (sum, t) => sum + t.amount);
 
-  List<Transaction> get _visible => _items
-      .where((t) => _typeFilter == null || t.type == _typeFilter)
-      .where((t) => _categoryFilter == null || t.category == _categoryFilter)
-      .toList()
-    ..sort((a, b) => b.date.compareTo(a.date));
+  List<Transaction> get _visible =>
+      _items
+          .where((t) => _typeFilter == null || t.type == _typeFilter)
+          .where(
+            (t) => _categoryFilter == null || t.category == _categoryFilter,
+          )
+          .toList()
+        ..sort((a, b) => b.date.compareTo(a.date));
 
   Future<void> _add() async {
     final created = await Navigator.push<Transaction>(

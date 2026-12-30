@@ -14,8 +14,5 @@ Future<List<Transaction>> loadTransactions() async {
 
 Future<void> saveTransactions(List<Transaction> items) async {
   final prefs = await SharedPreferences.getInstance();
-  await prefs.setString(
-    _key,
-    jsonEncode([for (final t in items) t.toMap()]),
-  );
+  await prefs.setString(_key, jsonEncode([for (final t in items) t.toMap()]));
 }

@@ -1,5 +1,7 @@
 import 'dart:math';
+
 import 'package:flutter/material.dart';
+
 import '../data/student.dart';
 
 const navy = Color(0xFF0B2A5B);
@@ -20,39 +22,43 @@ class IdCard extends StatelessWidget {
           child: FittedBox(
             child: SizedBox(
               width: 300,
-              child: Column(children: [
-                Container(width: 26, height: 110, color: sky),
-                Container(
-                  width: 36,
-                  height: 24,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF8CB8DD),
-                    borderRadius: BorderRadius.circular(5),
+              child: Column(
+                children: [
+                  Container(width: 26, height: 110, color: sky),
+                  Container(
+                    width: 36,
+                    height: 24,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF8CB8DD),
+                      borderRadius: BorderRadius.circular(5),
+                    ),
                   ),
-                ),
-                Container(
-                  height: 420,
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: sky,
-                    borderRadius: BorderRadius.circular(22),
-                    boxShadow: const [
-                      BoxShadow(
+                  Container(
+                    height: 420,
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: sky,
+                      borderRadius: BorderRadius.circular(22),
+                      boxShadow: const [
+                        BoxShadow(
                           color: Colors.black38,
                           blurRadius: 14,
-                          offset: Offset(0, 8)),
-                    ],
+                          offset: Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: const FlipFace(),
                   ),
-                  child: const FlipFace(),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  'Tap the card to flip it',
-                  style: TextStyle(
+                  const SizedBox(height: 10),
+                  Text(
+                    'Tap the card to flip it',
+                    style: TextStyle(
                       fontSize: 12,
-                      color: Theme.of(context).colorScheme.onSurface),
-                ),
-              ]),
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -111,105 +117,125 @@ class CardContent extends StatelessWidget {
     ('Session', Student.session),
   ];
 
-  Widget text(String value, double size,
-          {Color color = Colors.black,
-          bool bold = false,
-          bool italic = false}) =>
-      FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Text(value,
-            style: TextStyle(
-                fontSize: size,
-                height: 1.2,
-                color: color,
-                fontStyle: italic ? FontStyle.italic : FontStyle.normal,
-                fontWeight: bold ? FontWeight.bold : FontWeight.w500)),
-      );
+  Widget text(
+    String value,
+    double size, {
+    Color color = Colors.black,
+    bool bold = false,
+    bool italic = false,
+  }) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: Text(
+      value,
+      style: TextStyle(
+        fontSize: size,
+        height: 1.2,
+        color: color,
+        fontStyle: italic ? FontStyle.italic : FontStyle.normal,
+        fontWeight: bold ? FontWeight.bold : FontWeight.w500,
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
     return SizedBox.expand(
-      child: Stack(children: [
-        Positioned(
-          top: 12,
-          left: 10,
-          right: 10,
-          child: Column(children: [
-            text(Student.university, 28, color: Colors.white, bold: true),
-            text('STUDENT IDENTITY CARD', 11, color: yellow, bold: true),
-          ]),
-        ),
-        Positioned(
-          top: 74,
-          left: 76,
-          child: Container(
-            width: 120,
-            height: 120,
-            padding: const EdgeInsets.all(4),
-            decoration: const BoxDecoration(
-                color: Colors.white, shape: BoxShape.circle),
-            child: ClipOval(
-              child: Image.asset(
-                'assets/photo.jpg',
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stack) =>
-                    const Icon(Icons.person, size: 80, color: navy),
+      child: Stack(
+        children: [
+          Positioned(
+            top: 12,
+            left: 10,
+            right: 10,
+            child: Column(
+              children: [
+                text(Student.university, 28, color: Colors.white, bold: true),
+                text('STUDENT IDENTITY CARD', 11, color: yellow, bold: true),
+              ],
+            ),
+          ),
+          Positioned(
+            top: 74,
+            left: 76,
+            child: Container(
+              width: 120,
+              height: 120,
+              padding: const EdgeInsets.all(4),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+              ),
+              child: ClipOval(
+                child: Image.asset(
+                  'assets/photo.jpg',
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stack) =>
+                      const Icon(Icons.person, size: 80, color: navy),
+                ),
               ),
             ),
           ),
-        ),
-        Positioned(
-          top: 122,
-          left: 0,
-          child: Container(
-            color: orange,
-            padding: const EdgeInsets.all(4),
-            child: RotatedBox(
-              quarterTurns: 3,
-              child: text('ID CARD', 10, color: Colors.white, bold: true),
+          Positioned(
+            top: 122,
+            left: 0,
+            child: Container(
+              color: orange,
+              padding: const EdgeInsets.all(4),
+              child: RotatedBox(
+                quarterTurns: 3,
+                child: text('ID CARD', 10, color: Colors.white, bold: true),
+              ),
             ),
           ),
-        ),
-        Positioned(
-          top: 200,
-          left: 10,
-          right: 10,
-          child: text(Student.name, 22, color: navy, bold: true),
-        ),
-        Positioned(
-          top: 248,
-          left: 14,
-          right: 14,
-          child: Container(
-            padding: const EdgeInsets.all(8),
-            color: Colors.white,
-            child: Column(children: [
-              for (final (label, value) in details)
-                SizedBox(
-                  height: 18,
-                  child: Row(children: [
-                    SizedBox(width: 68, child: Text(label, style: rowStyle)),
-                    const Text(':  ', style: rowStyle),
-                    Expanded(
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: text(value, 11, color: navy),
+          Positioned(
+            top: 200,
+            left: 10,
+            right: 10,
+            child: text(Student.name, 22, color: navy, bold: true),
+          ),
+          Positioned(
+            top: 248,
+            left: 14,
+            right: 14,
+            child: Container(
+              padding: const EdgeInsets.all(8),
+              color: Colors.white,
+              child: Column(
+                children: [
+                  for (final (label, value) in details)
+                    SizedBox(
+                      height: 18,
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 68,
+                            child: Text(label, style: rowStyle),
+                          ),
+                          const Text(':  ', style: rowStyle),
+                          Expanded(
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: text(value, 11, color: navy),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ]),
-                ),
-            ]),
+                ],
+              ),
+            ),
           ),
-        ),
-        Positioned(
-          top: 340,
-          left: 18,
-          child: Column(children: [
-            text(Student.name, 14, color: navy, italic: true),
-            text('Holder’s signature', 9),
-          ]),
-        ),
-      ]),
+          Positioned(
+            top: 340,
+            left: 18,
+            child: Column(
+              children: [
+                text(Student.name, 14, color: navy, italic: true),
+                text('Holder’s signature', 9),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -242,8 +268,10 @@ class CardBack extends StatelessWidget {
             style: TextStyle(color: Colors.white70, fontSize: 12),
           ),
           SizedBox(height: 32),
-          Text('Class project, not an official ID',
-              style: TextStyle(color: orange, fontSize: 10)),
+          Text(
+            'Class project, not an official ID',
+            style: TextStyle(color: orange, fontSize: 10),
+          ),
         ],
       ),
     );

@@ -16,13 +16,13 @@ class Transaction {
   });
 
   factory Transaction.fromMap(Map<String, dynamic> map) => Transaction(
-        id: map['id'],
-        title: map['title'],
-        amount: (map['amount'] as num).toDouble(),
-        type: TxType.values.byName(map['type']),
-        category: map['category'],
-        date: DateTime.parse(map['date']),
-      );
+    id: map['id'],
+    title: map['title'],
+    amount: (map['amount'] as num).toDouble(),
+    type: TxType.values.byName(map['type']),
+    category: map['category'],
+    date: DateTime.parse(map['date']),
+  );
 
   final String id;
   final String title;
@@ -32,11 +32,11 @@ class Transaction {
   final DateTime date;
 
   Map<String, dynamic> toMap() => {
-        'id': id,
-        'title': title,
-        'amount': amount,
-        'type': type.name,
-        'category': category,
-        'date': date.toIso8601String(),
-      };
+    'id': id,
+    'title': title,
+    'amount': amount,
+    'type': type.name,
+    'category': category,
+    'date': date.toIso8601String(),
+  };
 }

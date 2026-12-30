@@ -14,8 +14,9 @@ class NotesApp extends StatelessWidget {
         seedColor: const Color(0xFF7C5CFF),
         brightness: brightness,
       ),
-      scaffoldBackgroundColor:
-          dark ? const Color(0xFF14121F) : const Color(0xFFF6F4FF),
+      scaffoldBackgroundColor: dark
+          ? const Color(0xFF14121F)
+          : const Color(0xFFF6F4FF),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         border: OutlineInputBorder(

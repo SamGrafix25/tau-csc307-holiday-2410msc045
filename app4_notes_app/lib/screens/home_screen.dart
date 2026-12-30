@@ -79,8 +79,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final headline = tasks.isEmpty
         ? 'What’s on\nyour mind?'
         : left == 0
-            ? 'All tasks\ndone!'
-            : '$left ${left == 1 ? 'task' : 'tasks'}\nto go';
+        ? 'All tasks\ndone!'
+        : '$left ${left == 1 ? 'task' : 'tasks'}\nto go';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -118,9 +118,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _board() {
     final visible = _notes
-        .where((n) =>
-            n.matches(_query) &&
-            (_filter == 'All' || n.isTask == (_filter == 'Tasks')))
+        .where(
+          (n) =>
+              n.matches(_query) &&
+              (_filter == 'All' || n.isTask == (_filter == 'Tasks')),
+        )
         .toList();
 
     if (visible.isEmpty) {
@@ -140,8 +142,8 @@ class _HomeScreenState extends State<HomeScreen> {
         final count = size.maxWidth >= 700
             ? 3
             : size.maxWidth >= 320
-                ? 2
-                : 1;
+            ? 2
+            : 1;
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -162,14 +164,14 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _tile(Note note) => NoteTile(
-        key: ValueKey(note.id),
-        note: note,
-        onTap: () => _openEditor(note),
-        onDelete: () => _delete(note),
-        onToggle: (done) => _update(() {
-          _notes[_notes.indexOf(note)] = note.copyWith(isDone: done);
-        }),
-      );
+    key: ValueKey(note.id),
+    note: note,
+    onTap: () => _openEditor(note),
+    onDelete: () => _delete(note),
+    onToggle: (done) => _update(() {
+      _notes[_notes.indexOf(note)] = note.copyWith(isDone: done);
+    }),
+  );
 
   Widget _content() {
     if (_loading) return const Center(child: CircularProgressIndicator());

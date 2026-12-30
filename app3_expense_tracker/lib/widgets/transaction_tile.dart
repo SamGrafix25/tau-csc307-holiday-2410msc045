@@ -30,8 +30,9 @@ class TransactionTile extends StatelessWidget {
       ),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor:
-              isIncome ? colors.primaryContainer : colors.errorContainer,
+          backgroundColor: isIncome
+              ? colors.primaryContainer
+              : colors.errorContainer,
           child: Icon(isIncome ? Icons.south_west : Icons.north_east),
         ),
         title: Text(

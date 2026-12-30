@@ -31,7 +31,8 @@ class NoteTile extends StatelessWidget {
     final localizations = MaterialLocalizations.of(context);
     final date = localizations.formatShortMonthDay(note.updatedAt);
     final due = note.dueDate;
-    final overdue = due != null &&
+    final overdue =
+        due != null &&
         !note.isDone &&
         due.isBefore(DateUtils.dateOnly(DateTime.now()));
 

@@ -23,32 +23,32 @@ class Note {
   }
 
   Note copyWith({bool? isDone}) => Note(
-        id: id,
-        title: title,
-        body: body,
-        updatedAt: updatedAt,
-        isTask: isTask,
-        isDone: isDone ?? this.isDone,
-        dueDate: dueDate,
-      );
+    id: id,
+    title: title,
+    body: body,
+    updatedAt: updatedAt,
+    isTask: isTask,
+    isDone: isDone ?? this.isDone,
+    dueDate: dueDate,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'body': body,
-        'updatedAt': updatedAt.toIso8601String(),
-        'isTask': isTask,
-        'isDone': isDone,
-        'dueDate': dueDate?.toIso8601String(),
-      };
+    'id': id,
+    'title': title,
+    'body': body,
+    'updatedAt': updatedAt.toIso8601String(),
+    'isTask': isTask,
+    'isDone': isDone,
+    'dueDate': dueDate?.toIso8601String(),
+  };
 
   factory Note.fromJson(Map<String, dynamic> json) => Note(
-        id: json['id'] as String,
-        title: json['title'] as String,
-        body: json['body'] as String,
-        updatedAt: DateTime.parse(json['updatedAt'] as String),
-        isTask: json['isTask'] as bool,
-        isDone: json['isDone'] as bool,
-        dueDate: DateTime.tryParse(json['dueDate'] as String? ?? ''),
-      );
+    id: json['id'] as String,
+    title: json['title'] as String,
+    body: json['body'] as String,
+    updatedAt: DateTime.parse(json['updatedAt'] as String),
+    isTask: json['isTask'] as bool,
+    isDone: json['isDone'] as bool,
+    dueDate: DateTime.tryParse(json['dueDate'] as String? ?? ''),
+  );
 }
