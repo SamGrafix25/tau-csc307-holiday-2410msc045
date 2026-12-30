@@ -8,12 +8,13 @@
 
 A profile screen styled as a student ID card on a lanyard.
 
-Features
+### Features
 - Tap the card to flip it
 - Bio, skills and contact list (tap to copy)
 - Light and dark mode
 
-Screenshots
+### Screenshots
+
 ![Front](app1_profile_card/screenshots/home.png)
 ![Back](app1_profile_card/screenshots/flippedhome.png)
 ![Light mode](app1_profile_card/screenshots/lightmode.png)
@@ -21,7 +22,7 @@ Screenshots
 
 ### How to run
 
-    cd app3_expense_tracker
+    cd app1_profile_card
     flutter pub get
     flutter run
 
@@ -29,11 +30,14 @@ Screenshots
 
 Converts units and calculates CGPA.
 
+### Features
 - Length, weight and temperature conversion
 - Swap units and copy results
 - Add and remove courses, with input validation
 - CGPA, class of degree, total units and grade points
 - Unit tests for the calculations
+
+### Screenshots
 
 ![Converter](app2_unit_converter/screenshots/converter_mobile.png)
 ![CGPA](app2_unit_converter/screenshots/cgpa.png)
@@ -42,10 +46,10 @@ Converts units and calculates CGPA.
 
 ### How to run
 
-    cd app3_expense_tracker
+    cd app2_unit_converter
     flutter pub get
     flutter run
-    
+
 ## App 3: Expense and Budget Tracker
 
 A tracker for recording income and expenses in naira.
